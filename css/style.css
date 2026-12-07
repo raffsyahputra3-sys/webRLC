@@ -151,3 +151,37 @@ button, [role="button"], a, input[type="range"] { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .sheet { animation: none; }
 }
+
+/* ---- Alur praktikum (langkah) ---- */
+.step-btn {
+  display: flex; align-items: center; gap: .6rem; width: 100%; height: 100%; text-align: left; white-space: nowrap;
+  padding: .5rem .8rem .5rem .5rem; border-radius: .9rem; border: 1px solid #e2e8f0; background: #fff; color: #0f172a;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.dark .step-btn { border-color: #334155; background: #1e293b; color: #f1f5f9; }
+.step-btn:hover { border-color: #0ea5e9; }
+.step-btn:focus-visible { outline: 2px solid #0ea5e9; outline-offset: 2px; }
+@media (min-width: 640px) { .step-btn { white-space: normal; } }
+.step-num {
+  flex-shrink: 0; width: 1.75rem; height: 1.75rem; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 900; background: #f1f5f9; color: #64748b; transition: background-color .2s, color .2s;
+}
+.dark .step-num { background: #0f172a; color: #94a3b8; }
+.step-sub { color: #64748b; }
+.dark .step-sub { color: #94a3b8; }
+.step-btn.is-current { border-color: #0ea5e9; background: #f0f9ff; box-shadow: 0 0 0 3px rgba(14,165,233,.15); }
+.dark .step-btn.is-current { background: rgba(14,165,233,.12); }
+.step-btn.is-current .step-num { background: #0ea5e9; color: #fff; }
+.step-btn.is-done .step-num { background: #10b981; color: #fff; font-size: 0; }
+.step-btn.is-done .step-num::after { content: "\2713"; font-size: .8rem; }
+
+/* Baris tabel yang baru dicatat */
+@keyframes rowFlash { from { background-color: rgba(16,185,129,.3); } to { background-color: transparent; } }
+.row-new > td { animation: rowFlash 2.4s ease-out; }
+
+/* Badge jumlah data */
+.rec-badge.bump { animation: optPop .4s cubic-bezier(.2,.9,.3,1.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .row-new > td, .rec-badge.bump { animation: none; }
+}

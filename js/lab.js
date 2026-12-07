@@ -584,16 +584,16 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         const newL = search('L', 10, 1000, 0.001);
         if (newL !== null) {
           syncInputs('L', newL);
-          alert(`Frekuensi resonansi (${f0txt}) di luar batas. Sistem mengubah Induktansi menjadi ${newL} mH agar resonansi terjadi di sekitar ${f} Hz.`);
+          showToast(`Frekuensi resonansi (${f0txt}) di luar batas. Sistem mengubah Induktansi menjadi ${newL} mH agar resonansi terjadi di sekitar ${f} Hz.`, null, 9000);
           return;
         }
         const newC = search('C', 1, 100, 0.000001);
         if (newC !== null) {
           syncInputs('C', newC);
-          alert(`Frekuensi resonansi (${f0txt}) di luar batas. Sistem mengubah Kapasitansi menjadi ${newC} µF agar resonansi terjadi di sekitar ${f} Hz.`);
+          showToast(`Frekuensi resonansi (${f0txt}) di luar batas. Sistem mengubah Kapasitansi menjadi ${newC} µF agar resonansi terjadi di sekitar ${f} Hz.`, null, 9000);
           return;
         }
-        alert('Tidak dapat mencapai resonansi dengan batas komponen yang ada.');
+        showToast('Tidak dapat mencapai resonansi dengan batas komponen yang ada.', null, 6000);
       });
 
       // Chart Tabs
@@ -641,31 +641,40 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         clearTimeout(undoTimer);
       }
 
-      function showToast(message, onUndo) {
+      // Toast: pesan singkat + tombol aksi (mis. Urungkan, Lihat). actions boleh fungsi (= Urungkan).
+      function showToast(message, actions, ms) {
+        if (typeof actions === 'function') actions = [{ label: 'Urungkan', fn: actions }];
+        actions = actions || [];
         let t = document.getElementById('lab-toast');
         if (!t) {
           t = document.createElement('div');
           t.id = 'lab-toast';
           t.setAttribute('role', 'status');
-          t.className = 'fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] items-center gap-4 w-max max-w-[calc(100vw-1.5rem)] rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-5 py-3 text-sm font-bold shadow-xl';
+          t.className = 'fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] items-center gap-x-4 gap-y-1 w-max max-w-[calc(100vw-1.5rem)] sm:max-w-lg rounded-2xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-3 text-sm font-bold shadow-xl';
           document.body.appendChild(t);
         }
         t.textContent = '';
         const msg = document.createElement('span');
         msg.textContent = message;
         t.appendChild(msg);
-        if (onUndo) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.textContent = 'Urungkan';
-          b.className = 'text-sky-300 dark:text-sky-600 underline underline-offset-2 hover:no-underline';
-          b.addEventListener('click', () => { onUndo(); hideToast(); });
-          t.appendChild(b);
+        if (actions.length) {
+          const box = document.createElement('span');
+          box.className = 'flex shrink-0 gap-4';
+          actions.forEach((a) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = a.label;
+            b.className = 'text-sky-300 dark:text-sky-600 underline underline-offset-2 hover:no-underline whitespace-nowrap';
+            b.addEventListener('click', () => { hideToast(); a.fn(); });
+            box.appendChild(b);
+          });
+          t.appendChild(box);
         }
         t.style.display = 'flex';
         clearTimeout(undoTimer);
-        undoTimer = setTimeout(hideToast, 6000);
+        undoTimer = setTimeout(hideToast, ms || 6000);
       }
+      window.vlabToast = showToast;
 
       // Daftar kolom tabel (satu sumber untuk tampilan dan ekspor). Kolom menyesuaikan mode.
       // g = judul kelompok, sub = judul anak kolom (hanya mode Real), ch = judul untuk CSV, stick = kolom tetap di kiri.
@@ -747,7 +756,7 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         const { base, act, sol, parallel } = lastCalc;
         const info = LabMode.info();
         const theory = Physics.solve(base); const meas = LabMode.measure(sol, act.V);
-        dataLog.push({
+        const row = {
           id: nextId++,
           rangkaian: parallel ? 'paralel' : 'seri',
           mode: info.real ? 'real' : 'ideal',
@@ -757,12 +766,60 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
           tolR: info.real ? info.tol.R : 0, tolL: info.real ? info.tol.L : 0, tolC: info.real ? info.tol.C : 0,
           Z: meas.Z, I: meas.I, phi: meas.phi,
           Zt: theory.Z, It: theory.I, phit: theory.phiDeg
-        });
+        };
+        const rowsMode = dataLog.filter((d) => d.mode === row.mode);
+
+        // Mode Ideal: setelan yang sama selalu memberi hasil yang sama, jadi tidak perlu dicatat dua kali
+        const twin = rowsMode.findIndex((d) => sameSetting(d, row));
+        if (row.mode === 'ideal' && twin >= 0) {
+          nextId--;
+          showToast('Setelan ini sudah tercatat sebagai data no. ' + (twin + 1) + '. Ubah f atau nilai komponen dulu.',
+            [{ label: 'Lihat', fn: () => focusRow(rowsMode[twin].id) }]);
+          return;
+        }
+        const repeats = rowsMode.filter((d) => sameSetting(d, row)).length;
+
+        dataLog.push(row);
         saveLog();
         renderTable();
-        const box = el.tbody.closest('.overflow-y-auto');
-        if (box) box.scrollTop = box.scrollHeight;
+
+        const no = rowsMode.length + 1;
+        const desc = (row.rangkaian === 'seri' ? 'Seri' : 'Paralel') + ', f = ' + row.f + ' Hz';
+        const msg = repeats
+          ? 'Data no. ' + no + ' tercatat: pengukuran ulang ke-' + (repeats + 1) + ' (' + desc + ')'
+          : 'Data no. ' + no + ' tercatat (' + desc + ')';
+        const acts = [{ label: 'Urungkan', fn: () => {
+          const k = dataLog.findIndex((d) => d.id === row.id);
+          if (k >= 0) { dataLog.splice(k, 1); saveLog(); renderTable(); }
+        } }];
+        const card = document.getElementById('lab-log-card');
+        if (card && !inView(card)) acts.push({ label: 'Lihat', fn: () => focusRow(row.id) });
+        showToast(msg, acts);
+        flashRow(row.id);
       });
+
+      // Setelan sama = mode, rangkaian, nilai nominal, dan (mode Real) nilai aktual sama
+      function sameSetting(a, b) {
+        const k = ['R', 'L', 'C', 'f'].concat(a.mode === 'real' ? ['Ra', 'La', 'Ca', 'dcr', 'esr'] : []);
+        return a.mode === b.mode && a.rangkaian === b.rangkaian && k.every((key) => Math.abs(a[key] - b[key]) < 1e-9);
+      }
+      function inView(node) {
+        const r = node.getBoundingClientRect();
+        return r.top < window.innerHeight - 80 && r.bottom > 120;
+      }
+      // Sorot baris dan gulir tabel ke baris itu
+      function flashRow(id) {
+        const tr = el.tbody.querySelector('tr[data-row="' + id + '"]');
+        if (!tr) return;
+        const box = el.tbody.closest('.overflow-y-auto');
+        if (box) box.scrollTop = Math.max(0, tr.offsetTop - box.clientHeight / 2);
+        tr.classList.remove('row-new'); void tr.offsetWidth; tr.classList.add('row-new');
+      }
+      function focusRow(id) {
+        const card = document.getElementById('lab-log-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        flashRow(id);
+      }
 
       // Hapus satu baris (ikon sampah), bisa diurungkan
       el.tbody.addEventListener('click', (e) => {
@@ -781,18 +838,19 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         });
       });
 
-      // Reset: hapus semua data (semua mode), dengan konfirmasi
+      // Reset: hapus semua data (semua mode), bisa diurungkan
       el.btnClear.addEventListener('click', () => {
-        if (dataLog.length === 0) return;
-        const nr = dataLog.filter((d) => d.mode === 'real').length;
-        const ni = dataLog.length - nr;
-        if (confirm('Reset: hapus semua ' + dataLog.length + ' data praktikum (Ideal ' + ni + ', Real ' + nr + ')?')) {
-          dataLog = [];
-          nextId = 1;
-          saveLog();
-          renderTable();
-          hideToast();
-        }
+        if (dataLog.length === 0) { showToast('Tabel sudah kosong.', null, 3000); return; }
+        const backup = dataLog.slice(), backupId = nextId;
+        const nr = backup.filter((d) => d.mode === 'real').length;
+        const ni = backup.length - nr;
+        dataLog = [];
+        nextId = 1;
+        saveLog();
+        renderTable();
+        showToast('Semua data dihapus (Ideal ' + ni + ', Real ' + nr + ').', () => {
+          dataLog = backup; nextId = backupId; saveLog(); renderTable();
+        }, 8000);
       });
 
       // Ekspor CSV (data mode yang sedang aktif)
@@ -800,7 +858,7 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         const mode = activeMode();
         const rows = dataLog.filter((d) => d.mode === mode);
         if (rows.length === 0) {
-          alert('Belum ada data mode ' + modeName(mode) + ' untuk diekspor!');
+          showToast('Belum ada data mode ' + modeName(mode) + ' untuk diekspor. Tekan Catat Data dulu.');
           return;
         }
         const cols = columnsFor(mode);
@@ -824,6 +882,7 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         const mode = activeMode();
         const cols = columnsFor(mode);
         const rows = dataLog.filter((d) => d.mode === mode);
+        updateProgress(rows.length, mode);
 
         // header tabel menyesuaikan mode
         const thead = el.tbody.parentElement.querySelector('thead');
@@ -845,16 +904,68 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         }
 
         if (rows.length === 0) {
-          el.tbody.innerHTML = '<tr><td colspan="' + (cols.length + 1) + '" class="px-3 py-4 text-center text-slate-400">Belum ada data mode ' + modeName(mode) + '. Klik "Catat Data".</td></tr>';
+          el.tbody.innerHTML = '<tr><td colspan="' + (cols.length + 1) + '" class="px-3 py-6 text-left sm:text-center text-slate-500 dark:text-slate-400">' +
+            '<span class="font-bold">Belum ada data mode ' + modeName(mode) + '.</span><br>' +
+            '<span class="text-slate-400">Atur komponen, lalu tekan <b>Catat Data</b>. Ubah satu variabel (misalnya f), lalu catat lagi untuk membandingkan.</span></td></tr>';
           return;
         }
         el.tbody.innerHTML = rows.map((d, i) =>
-          '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
+          '<tr data-row="' + d.id + '" class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
           cols.map((c) => '<td class="px-3 py-2 whitespace-nowrap ' + (c.cls || '') + stickCls(c, false) + '">' + c.cell(d, i) + '</td>').join('') +
           '<td class="px-3 py-2 text-right"><button type="button" data-del="' + d.id + '" aria-label="Hapus data nomor ' + (i + 1) +
           '" class="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">' + ICON_TRASH + '</button></td></tr>'
         ).join('');
       }
+
+      // --- 7b. Alur praktikum: 1 Atur, 2 Amati, 3 Catat (min. 3 data), 4 Ekspor & ralat ---
+      const stepDone = { 1: false, 2: false, 3: false, 4: false };
+      let lastCount = null;
+      function paintSteps() {
+        let current = 0;
+        [1, 2, 3, 4].forEach((n) => { if (!current && !stepDone[n]) current = n; });
+        document.querySelectorAll('#lab-steps [data-step]').forEach((b) => {
+          const n = Number(b.dataset.step);
+          b.classList.toggle('is-done', stepDone[n]);
+          b.classList.toggle('is-current', n === current);
+          if (n === current) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+        // HP: geser baris langkah agar langkah aktif terlihat
+        const nav = document.getElementById('lab-steps');
+        const cur = nav && nav.querySelector('.is-current');
+        if (cur && current !== paintSteps.last && nav.scrollWidth > nav.clientWidth) {
+          nav.scrollTo({ left: Math.max(0, cur.parentElement.offsetLeft - nav.offsetLeft - 12), behavior: 'smooth' });
+        }
+        paintSteps.last = current;
+      }
+      function markStep(n) { if (!stepDone[n]) { stepDone[n] = true; paintSteps(); } }
+      function updateProgress(n, mode) {
+        document.querySelectorAll('[data-rec-count]').forEach((b) => {
+          b.textContent = String(n);
+          if (lastCount !== null && n > lastCount && b.classList.contains('rec-badge')) {
+            b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+          }
+        });
+        lastCount = n;
+        const sub = document.getElementById('step-sub-3');
+        if (sub) sub.textContent = (n >= 3 ? n : n + '/3') + ' data ' + modeName(mode);
+        stepDone[3] = n >= 3;
+        if (n > 0) { stepDone[1] = true; stepDone[2] = true; }
+        paintSteps();
+      }
+      document.getElementById('lab-controls')?.addEventListener('input', () => markStep(1));
+      [el.btnSeri, el.btnParalel].forEach((b) => b.addEventListener('click', () => markStep(1)));
+      document.getElementById('lab-chart-card')?.addEventListener('click', () => markStep(2));
+      if ('IntersectionObserver' in window) {
+        const chartCard = document.getElementById('lab-chart-card');
+        const io = new IntersectionObserver((en) => {
+          if (en.some((e) => e.isIntersecting) && stepDone[1]) markStep(2);
+        }, { threshold: 0.6 });
+        if (chartCard) io.observe(chartCard);
+      }
+      document.addEventListener('vlab:exported', () => markStep(4));
+      document.addEventListener('toggle', (e) => { if (e.target.id === 'ralat-details' && e.target.open) markStep(4); }, true);
+      // Tombol Catat tambahan (bar atas di HP, panel hasil di desktop)
+      document.querySelectorAll('[data-record]').forEach((b) => b.addEventListener('click', () => el.btnRecord.click()));
 
       LabMode.onChange(renderTable); // ganti mode -> tabel ikut berganti
       loadLog();

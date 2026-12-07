@@ -368,18 +368,32 @@ const ExportXlsx = (function () {
       const idealRows = allRows.filter((d) => d.mode === 'ideal');
       const realRows = allRows.filter((d) => d.mode === 'real');
       
-      // Opsi B: Tawarkan ekspor kedua mode sekaligus jika ada datanya
-      let exportModes = [mode];
-      if (idealRows.length > 0 && realRows.length > 0) {
-        const yes = confirm("Anda memiliki data mode Ideal dan Real.\nKlik OK untuk mengekspor KEDUANYA dalam satu file Excel.\nKlik Cancel untuk mengekspor mode " + mode.toUpperCase() + " saja.");
-        if (yes) exportModes = ['ideal', 'real'];
-      } else if (idealRows.length === 0 && realRows.length === 0) {
-        alert('Belum ada data untuk diekspor!');
+      const toast = (msg, ms) => (window.vlabToast ? window.vlabToast(msg, null, ms) : alert(msg));
+      const name = (m) => (m === 'real' ? 'Real' : 'Ideal');
+
+      // Ada data di kedua mode: tanya mau ekspor yang mana. Hanya satu mode: langsung ekspor mode itu.
+      let exportModes;
+      if (idealRows.length === 0 && realRows.length === 0) {
+        toast('Belum ada data untuk diekspor. Tekan Catat Data dulu.');
         return;
-      } else if (idealRows.length > 0 && mode === 'real') {
-        if (confirm("Anda hanya memiliki data mode Ideal. Ekspor data Ideal?")) exportModes = ['ideal']; else return;
-      } else if (realRows.length > 0 && mode === 'ideal') {
-        if (confirm("Anda hanya memiliki data mode Real. Ekspor data Real?")) exportModes = ['real']; else return;
+      } else if (idealRows.length > 0 && realRows.length > 0) {
+        const other = mode === 'real' ? 'ideal' : 'real';
+        const count = { ideal: idealRows.length, real: realRows.length };
+        const pick = window.vlabChoose
+          ? await window.vlabChoose({
+              title: 'Ekspor ke Excel',
+              text: 'Ada data di mode Ideal dan Real. Pilih yang mau diekspor.',
+              options: [
+                { value: 'both', label: 'Keduanya dalam satu file', sub: 'Ideal ' + count.ideal + ' data, Real ' + count.real + ' data', primary: true },
+                { value: mode, label: 'Mode ' + name(mode) + ' saja', sub: count[mode] + ' data (mode yang sedang aktif)' },
+                { value: other, label: 'Mode ' + name(other) + ' saja', sub: count[other] + ' data' }
+              ]
+            })
+          : (confirm('Ekspor data mode Ideal dan Real dalam satu file?') ? 'both' : mode);
+        if (!pick) return;
+        exportModes = pick === 'both' ? ['ideal', 'real'] : [pick];
+      } else {
+        exportModes = [idealRows.length > 0 ? 'ideal' : 'real'];
       }
       
       const exportRows = allRows.filter(d => exportModes.includes(d.mode));
@@ -392,9 +406,11 @@ const ExportXlsx = (function () {
           V: LabMode.getV(), 
           date: new Date().toLocaleString('id-ID') 
         });
+        toast('File Excel diunduh: mode ' + exportModes.map(name).join(' + ') + ', ' + exportRows.length + ' data.', 5000);
+        document.dispatchEvent(new Event('vlab:exported'));
       } catch (err) {
         console.error(err);
-        alert('Ekspor xlsx gagal. Coba muat ulang halaman, atau cek koneksi internet.');
+        toast('Ekspor xlsx gagal. Coba muat ulang halaman, atau cek koneksi internet.', 8000);
       }
     });
   }

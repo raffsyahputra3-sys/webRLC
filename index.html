@@ -964,6 +964,11 @@
           </div>
         </div>
 
+        <!-- Alur praktikum: langkah yang bisa diketuk untuk melompat ke bagiannya -->
+        <nav id="lab-steps" aria-label="Alur praktikum" class="picker -mx-3 px-3 sm:mx-0 sm:px-0 mb-3 sm:mb-6 overflow-x-auto">
+          <ol class="flex gap-2 sm:grid sm:grid-cols-4"><li class="shrink-0 sm:shrink"><button type="button" data-step="1" data-jump="lab-controls" class="step-btn"><span class="step-num">1</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Atur komponen</span><span id="step-sub-1" class="step-sub block text-[11px] font-semibold leading-tight">R, L, C, dan f</span></span></button></li><li class="shrink-0 sm:shrink"><button type="button" data-step="2" data-jump="lab-chart-card" class="step-btn"><span class="step-num">2</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Amati grafik</span><span id="step-sub-2" class="step-sub block text-[11px] font-semibold leading-tight">Osiloskop &amp; resonansi</span></span></button></li><li class="shrink-0 sm:shrink"><button type="button" data-step="3" data-jump="lab-log-card" class="step-btn"><span class="step-num">3</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Catat data</span><span id="step-sub-3" class="step-sub block text-[11px] font-semibold leading-tight">Minimal 3 data</span></span></button></li><li class="shrink-0 sm:shrink"><button type="button" data-step="4" data-jump="lab-log-card" class="step-btn"><span class="step-num">4</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Ekspor &amp; ralat</span><span id="step-sub-4" class="step-sub block text-[11px] font-semibold leading-tight">Excel + analisis</span></span></button></li></ol>
+        </nav>
+
         <!-- Ringkasan hasil (HP): tetap terlihat saat menggeser slider -->
         <div id="lab-summary" class="lg:hidden sticky top-14 sm:top-16 z-30 -mx-3 sm:-mx-4 px-3 sm:px-4 py-2 mb-4 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-700/60">
           <div class="flex items-center gap-2">
@@ -973,8 +978,13 @@
               <div class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-1"><div class="text-[10px] font-bold text-slate-400 leading-none">φ</div><div data-mirror="outPhi" class="text-xs font-extrabold font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">-</div></div>
             </div>
             <button type="button" data-jump="lab-chart-card" aria-label="Lihat grafik"
-              class="shrink-0 w-10 h-10 rounded-lg bg-sky-500 text-white flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+              class="shrink-0 w-10 h-10 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sky-600 dark:text-sky-400 flex items-center justify-center active:scale-95 transition-transform">
               <i data-lucide="activity" class="w-5 h-5"></i>
+            </button>
+            <button type="button" data-record aria-label="Catat data"
+              class="relative shrink-0 h-10 pl-2.5 pr-3 rounded-lg bg-sky-500 text-white flex items-center gap-1 text-xs font-extrabold shadow-sm shadow-sky-500/30 active:scale-95 transition-transform">
+              <i data-lucide="plus" class="w-4 h-4"></i> Catat
+              <span data-rec-count class="rec-badge absolute -top-2 -right-2 min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-400 text-slate-900 text-[10px] font-extrabold flex items-center justify-center ring-2 ring-slate-50 dark:ring-slate-900">0</span>
             </button>
           </div>
         </div>
@@ -998,7 +1008,7 @@
             </div>
 
             <!-- 2. Kontrol Slider -->
-            <div class="lab-o-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-6 sm:space-y-5">
+            <div id="lab-controls" class="lab-o-2 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-6 sm:space-y-5">
               <!-- Resistansi -->
               <div>
                 <div class="flex justify-between items-center mb-2">
@@ -1088,6 +1098,11 @@
                 <div class="flex flex-col"><span class="text-slate-500 text-xs">Beda Fase (\(\varphi\))</span> <strong id="outPhi" class="text-sky-500 font-mono text-base">-</strong></div>
                 <div class="flex flex-col"><span class="text-slate-500 text-xs">Sifat Rangkaian</span> <strong id="outType" class="text-emerald-500 font-bold text-base">-</strong></div>
               </div>
+              <button type="button" data-record
+                class="hidden lg:flex mt-4 w-full items-center justify-center gap-2 rounded-lg bg-sky-500 hover:bg-sky-600 text-white py-2 text-sm font-bold shadow-sm transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i> Catat hasil ini ke tabel
+                <span class="text-sky-100 font-semibold">(<span data-rec-count>0</span> data)</span>
+              </button>
                <details class="mt-4 border-t border-slate-200 dark:border-slate-700 pt-3">
                 <summary class="cursor-pointer text-sm font-bold text-sky-600 dark:text-sky-400 flex items-center gap-2 hover:text-sky-700">
                   <i data-lucide="list-ordered" class="w-4 h-4"></i> Lihat Langkah Perhitungan
@@ -1124,7 +1139,7 @@
             </div>
 
             <!-- Data Logger -->
-            <div class="lab-o-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm">
+            <div id="lab-log-card" class="lab-o-6 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <h3 class="font-extrabold flex items-center gap-2"><i data-lucide="table" class="w-4 h-4 text-sky-500"></i> Tabel Praktikum</h3>
                                 <div class="grid grid-cols-3 gap-2 w-full sm:flex sm:w-auto">
