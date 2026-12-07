@@ -185,3 +185,30 @@ button, [role="button"], a, input[type="range"] { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .row-new > td, .rec-badge.bump { animation: none; }
 }
+
+/* ---- Lab: tab di HP (Atur | Grafik | Fasor | Data) ---- */
+.lab-tab {
+  flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: .3rem;
+  min-height: 2.25rem; border-radius: .6rem; font-size: .75rem; font-weight: 800; color: #64748b;
+  transition: background-color .2s, color .2s, box-shadow .2s;
+}
+.dark .lab-tab { color: #94a3b8; }
+.lab-tab[aria-selected="true"] { background: #fff; color: #0284c7; box-shadow: 0 1px 2px rgba(15,23,42,.12); }
+.dark .lab-tab[aria-selected="true"] { background: #334155; color: #38bdf8; }
+.lab-tab:focus-visible { outline: 2px solid #0ea5e9; outline-offset: 1px; }
+.tab-count {
+  min-width: 1.1rem; height: 1.1rem; padding: 0 .25rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: .625rem; background: #fbbf24; color: #0f172a;
+}
+@media (max-width: 1023px) {
+  .lab-grid[data-tab="atur"]   > .lab-col > :not([data-tab="atur"]),
+  .lab-grid[data-tab="grafik"] > .lab-col > :not([data-tab="grafik"]),
+  .lab-grid[data-tab="fasor"]  > .lab-col > :not([data-tab="fasor"]),
+  .lab-grid[data-tab="data"]   > .lab-col > :not([data-tab="data"]) { display: none !important; }
+  .lab-grid > .lab-col > * { scroll-margin-top: 11rem; }
+  .lab-grid > .lab-col > [data-tab] { animation: viewIn .25s ease both; }
+  .chart-holder { height: clamp(220px, 38vh, 360px) !important; min-height: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-grid > .lab-col > [data-tab] { animation: none; }
+}

@@ -948,7 +948,7 @@
           <div>
             <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-500">Laboratorium Virtual</p>
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Eksperimen Rangkaian RLC</h1>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">Ubah nilai komponen dan jenis rangkaian untuk mengamati perubahan Impedansi, Arus, dan Fase.</p>
+            <p class="hidden sm:block text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">Ubah nilai komponen dan jenis rangkaian untuk mengamati perubahan Impedansi, Arus, dan Fase.</p>
           </div>
           
                     <!-- Toggle Seri / Paralel dan Ideal / Real -->
@@ -965,7 +965,7 @@
         </div>
 
         <!-- Alur praktikum: langkah yang bisa diketuk untuk melompat ke bagiannya -->
-        <nav id="lab-steps" aria-label="Alur praktikum" class="picker -mx-3 px-3 sm:mx-0 sm:px-0 mb-3 sm:mb-6 overflow-x-auto">
+        <nav id="lab-steps" aria-label="Alur praktikum" class="hidden lg:block mb-6">
           <ol class="flex gap-2 sm:grid sm:grid-cols-4"><li class="shrink-0 sm:shrink"><button type="button" data-step="1" data-jump="lab-controls" class="step-btn"><span class="step-num">1</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Atur komponen</span><span id="step-sub-1" class="step-sub block text-[11px] font-semibold leading-tight">R, L, C, dan f</span></span></button></li><li class="shrink-0 sm:shrink"><button type="button" data-step="2" data-jump="lab-chart-card" class="step-btn"><span class="step-num">2</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Amati grafik</span><span id="step-sub-2" class="step-sub block text-[11px] font-semibold leading-tight">Osiloskop &amp; resonansi</span></span></button></li><li class="shrink-0 sm:shrink"><button type="button" data-step="3" data-jump="lab-log-card" class="step-btn"><span class="step-num">3</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Catat data</span><span id="step-sub-3" class="step-sub block text-[11px] font-semibold leading-tight">Minimal 3 data</span></span></button></li><li class="shrink-0 sm:shrink"><button type="button" data-step="4" data-jump="lab-log-card" class="step-btn"><span class="step-num">4</span><span class="min-w-0"><span class="block text-xs font-extrabold leading-tight">Ekspor &amp; ralat</span><span id="step-sub-4" class="step-sub block text-[11px] font-semibold leading-tight">Excel + analisis</span></span></button></li></ol>
         </nav>
 
@@ -977,38 +977,40 @@
               <div class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-1"><div class="text-[10px] font-bold text-slate-400 leading-none">I</div><div data-mirror="outI" class="text-xs font-extrabold font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">-</div></div>
               <div class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-1"><div class="text-[10px] font-bold text-slate-400 leading-none">φ</div><div data-mirror="outPhi" class="text-xs font-extrabold font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">-</div></div>
             </div>
-            <button type="button" data-jump="lab-chart-card" aria-label="Lihat grafik"
-              class="shrink-0 w-10 h-10 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sky-600 dark:text-sky-400 flex items-center justify-center active:scale-95 transition-transform">
-              <i data-lucide="activity" class="w-5 h-5"></i>
-            </button>
             <button type="button" data-record aria-label="Catat data"
               class="relative shrink-0 h-10 pl-2.5 pr-3 rounded-lg bg-sky-500 text-white flex items-center gap-1 text-xs font-extrabold shadow-sm shadow-sky-500/30 active:scale-95 transition-transform">
               <i data-lucide="plus" class="w-4 h-4"></i> Catat
               <span data-rec-count class="rec-badge absolute -top-2 -right-2 min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-400 text-slate-900 text-[10px] font-extrabold flex items-center justify-center ring-2 ring-slate-50 dark:ring-slate-900">0</span>
             </button>
           </div>
+          <div role="tablist" aria-label="Bagian lab" class="mt-2 flex gap-1 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl">
+            <button type="button" role="tab" data-labtab="atur" class="lab-tab"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i>Atur</button>
+            <button type="button" role="tab" data-labtab="grafik" class="lab-tab"><i data-lucide="activity" class="w-4 h-4"></i>Grafik</button>
+            <button type="button" role="tab" data-labtab="fasor" class="lab-tab"><i data-lucide="compass" class="w-4 h-4"></i>Fasor</button>
+            <button type="button" role="tab" data-labtab="data" class="lab-tab"><i data-lucide="table" class="w-4 h-4"></i>Data <span data-rec-count class="tab-count">0</span></button>
+          </div>
         </div>
 
-        <div class="lab-grid grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-4 sm:gap-6">
+        <div id="lab-grid" data-tab="atur" class="lab-grid grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-4 sm:gap-6">
           
           <!-- ================= KOLOM KIRI: Kontrol & Data ================= -->
           <div class="lab-col space-y-5 min-w-0">
             
                         <!-- 1. Skema Rangkaian (SVG Dinamis) -->
-            <div class="lab-o-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+            <div data-tab="atur" class="lab-o-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
               <div class="absolute top-3 left-4 text-xs font-bold text-slate-400">SKEMA RANGKAIAN</div>
               <svg id="circuit-svg" viewBox="0 0 300 120" class="w-full max-w-[280px] h-auto text-slate-600 dark:text-slate-300 mt-4" role="img" aria-label="Skema Rangkaian"></svg>
             </div>
 
             <!-- 1b. Diagram Fasor -->
-            <div class="lab-o-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+            <div data-tab="fasor" class="lab-o-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
               <div class="absolute top-3 left-4 text-xs font-bold text-slate-400">DIAGRAM FASOR</div>
                             <svg id="phasor-svg" viewBox="0 0 320 240" class="w-full max-w-[340px] h-auto text-slate-600 dark:text-slate-300 mt-4" role="img" aria-label="Diagram fasor tegangan dan arus"></svg>
               <div id="phasor-legend" class="w-full mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs font-bold"></div>
             </div>
 
             <!-- 2. Kontrol Slider -->
-            <div id="lab-controls" class="lab-o-2 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-6 sm:space-y-5">
+            <div id="lab-controls" data-tab="atur" class="lab-o-2 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-6 sm:space-y-5">
               <!-- Resistansi -->
               <div>
                 <div class="flex justify-between items-center mb-2">
@@ -1088,7 +1090,7 @@
             </div>
 
             <!-- 3. Panel Hasil -->
-            <div class="lab-o-3 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm text-sm">
+            <div data-tab="atur" class="lab-o-3 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm text-sm">
               <h3 class="font-extrabold mb-3 flex items-center gap-2"><i data-lucide="calculator" class="w-4 h-4 text-sky-500"></i> Hasil Perhitungan</h3>
               <div class="grid grid-cols-2 gap-y-3 gap-x-4">
                 <div class="flex flex-col"><span class="text-slate-500 text-xs">Reaktansi Induktif (\(X_L\))</span> <strong id="outXL" class="text-sky-500 font-mono text-base">-</strong></div>
@@ -1118,10 +1120,10 @@
           <div class="lab-col space-y-5 flex flex-col min-w-0">
             
                         <!-- Grafik Area -->
-            <div id="lab-chart-card" class="lab-o-4 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col lg:h-[380px]">
+            <div id="lab-chart-card" data-tab="grafik" class="lab-o-4 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col lg:h-[380px]">
               <!-- Tab Grafik -->
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-                <h3 class="font-extrabold flex items-center gap-2">
+                <h3 class="hidden sm:flex font-extrabold items-center gap-2">
                   <i data-lucide="activity" class="w-5 h-5 text-sky-500"></i> Visualisasi
                 </h3>
                 <div class="seg flex w-full sm:w-auto sm:inline-flex bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
@@ -1130,8 +1132,20 @@
                 </div>
               </div>
               
-              <div class="relative h-72 sm:h-80 lg:h-auto lg:flex-1 min-h-[250px]">
+              <div class="chart-holder relative h-72 sm:h-80 lg:h-auto lg:flex-1 min-h-[250px]">
                 <canvas id="rlcChart"></canvas>
+              </div>
+              <!-- Kontrol cepat f (HP): geser frekuensi sambil melihat grafik -->
+              <div id="quick-f" class="lg:hidden mt-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="quick-f-range" class="text-sm font-bold">Frekuensi (f)</label>
+                  <span id="quick-f-out" class="text-sm font-mono font-extrabold text-sky-600 dark:text-sky-400">50 Hz</span>
+                </div>
+                <input id="quick-f-range" type="range" min="10" max="500" step="any" value="50" class="w-full accent-sky-500 cursor-pointer">
+                <button type="button" data-proxy="btn-resonansi"
+                  class="mt-1 w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 active:scale-[.98] transition-transform">
+                  <i data-lucide="target" class="w-4 h-4"></i> Set ke Resonansi
+                </button>
               </div>
               <p id="chart-caption" class="text-xs text-center text-slate-500 dark:text-slate-400 mt-3 sm:mt-4">
                 Garis Biru = Tegangan (V) | Garis Merah = Arus (I)
@@ -1139,7 +1153,7 @@
             </div>
 
             <!-- Data Logger -->
-            <div id="lab-log-card" class="lab-o-6 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm">
+            <div id="lab-log-card" data-tab="data" class="lab-o-6 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <h3 class="font-extrabold flex items-center gap-2"><i data-lucide="table" class="w-4 h-4 text-sky-500"></i> Tabel Praktikum</h3>
                                 <div class="grid grid-cols-3 gap-2 w-full sm:flex sm:w-auto">

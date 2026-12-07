@@ -89,3 +89,87 @@ window.vlabChoose = function (cfg) {
     if (first) first.focus();
   });
 };
+
+/* ---------- Lab di HP: tab Atur | Grafik | Fasor | Data ---------- */
+(function () {
+  const grid = document.getElementById('lab-grid');
+  const summary = document.getElementById('lab-summary');
+  if (!grid) return;
+  const tabs = document.querySelectorAll('[data-labtab]');
+  const phone = () => window.matchMedia('(max-width: 1023px)').matches;
+
+  // Kartu yang dibuat oleh JS (Analisis Ralat) ikut tab Data
+  function tagCards() {
+    const ralat = document.getElementById('ralat-card');
+    if (ralat && !ralat.dataset.tab) ralat.dataset.tab = 'data';
+  }
+
+  function setTab(name, scroll) {
+    tagCards();
+    grid.dataset.tab = name;
+    tabs.forEach((t) => {
+      const on = t.dataset.labtab === name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (name === 'grafik') {
+      syncQuick();
+      requestAnimationFrame(() => { const c = window.Chart && Chart.getChart('rlcChart'); if (c) c.resize(); });
+    }
+    // Kembali ke awal konten bila sudah tergulir melewatinya
+    if (scroll !== false && phone()) {
+      const offset = 56 + (summary ? summary.offsetHeight : 0) + 8;
+      const top = grid.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    }
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => setTab(t.dataset.labtab)));
+  // Panah kiri/kanan antar tab
+  document.querySelector('[role="tablist"][aria-label="Bagian lab"]')?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const list = [...tabs], i = list.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    const next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
+    setTab(next.dataset.labtab); next.focus();
+  });
+  setTab('atur', false);
+
+  // Lompat ke bagian lab: di HP pindah tab dulu, lalu gulir
+  window.vlabShow = function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const card = el.closest('[data-tab]');
+    if (phone() && card && card !== grid) { setTab(card.dataset.tab, false); }
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  // data-jump (langkah praktikum) memakai vlabShow; ganti handler bawaan
+  document.querySelectorAll('[data-jump]').forEach((b) => {
+    const clone = b.cloneNode(true);
+    b.replaceWith(clone);
+    clone.addEventListener('click', () => window.vlabShow(clone.dataset.jump));
+  });
+
+  // Kontrol cepat f di bawah grafik
+  const quick = document.getElementById('quick-f-range');
+  const quickOut = document.getElementById('quick-f-out');
+  const sliderF = document.getElementById('sliderF');
+  function syncQuick() {
+    if (!quick || !sliderF) return;
+    if (document.activeElement !== quick) quick.value = sliderF.value;
+    if (quickOut) quickOut.textContent = Math.round(Number(sliderF.value)) + ' Hz';
+  }
+  if (quick && sliderF) {
+    quick.addEventListener('input', () => {
+      sliderF.value = quick.value;
+      sliderF.dispatchEvent(new Event('input', { bubbles: true }));
+      syncQuick();
+    });
+    // nilai f bisa berubah dari tempat lain (slider utama, tombol resonansi): ikuti hasil perhitungan
+    const outZ = document.getElementById('outZ');
+    if (outZ) new MutationObserver(syncQuick).observe(outZ, { childList: true, characterData: true, subtree: true });
+    syncQuick();
+  }
+  document.querySelectorAll('[data-proxy]').forEach((b) => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.proxy);
+    if (t) t.click();
+  }));
+})();

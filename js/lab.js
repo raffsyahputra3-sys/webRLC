@@ -816,8 +816,8 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
         tr.classList.remove('row-new'); void tr.offsetWidth; tr.classList.add('row-new');
       }
       function focusRow(id) {
-        const card = document.getElementById('lab-log-card');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.vlabShow) window.vlabShow('lab-log-card');
+        else { const card = document.getElementById('lab-log-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         flashRow(id);
       }
 
