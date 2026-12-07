@@ -156,6 +156,7 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
         }
       });
             currentView = viewId;
+      document.dispatchEvent(new CustomEvent('vlab:view', { detail: viewId }));
       if (viewId === 'quiz-view' && window.vlabQuizOpen) window.vlabQuizOpen();
 
             if (viewId === 'lab-view') {

@@ -2,7 +2,8 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Virtual Lab: simulasi interaktif rangkaian AC (R, L, C seri dan paralel) untuk belajar fisika." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0ea5e9" /><meta name="description" content="Virtual Lab: simulasi interaktif rangkaian AC (R, L, C seri dan paralel) untuk belajar fisika." />
   <title>Virtual Lab: Simulasi Interaktif Rangkaian AC</title>
 
   <!-- Favicon SVG: petir biru -->
@@ -45,7 +46,7 @@
 
   <!-- ============ HEADER ============ -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/70 dark:border-slate-700/60">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 px-4 h-16">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 px-3 sm:px-4 h-14 sm:h-16">
 
       <!-- Kiri: Tombol Kembali + Logo -->
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -59,7 +60,7 @@
           class="flex items-center gap-2 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
           aria-label="Ke beranda">
           <i data-lucide="zap" class="w-7 h-7 text-sky-500 group-hover:scale-110 transition-transform"></i>
-          <span class="text-xl font-extrabold tracking-tight">Virtual Lab</span>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight whitespace-nowrap">Virtual Lab</span>
         </button>
       </div>
 
@@ -67,13 +68,13 @@
       <div class="flex items-center gap-2 sm:gap-3">
 
         <button id="login-btn" type="button"
-          class="px-5 py-1.5 rounded-full border-2 border-sky-500 text-sky-600 dark:text-sky-400 font-bold hover:bg-sky-500 hover:text-white dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+          class="px-4 sm:px-5 py-1.5 text-sm sm:text-base rounded-full border-2 border-sky-500 text-sky-600 dark:text-sky-400 font-bold hover:bg-sky-500 hover:text-white dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
           Masuk
         </button>
 
         <div id="user-menu" class="relative hidden">
           <button id="user-btn" type="button" aria-haspopup="menu" aria-expanded="false"
-            class="flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-sky-500 text-sky-600 dark:text-sky-400 font-bold hover:bg-sky-500 hover:text-white dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 text-sm sm:text-base rounded-full border-2 border-sky-500 text-sky-600 dark:text-sky-400 font-bold hover:bg-sky-500 hover:text-white dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
             <span id="user-label" class="max-w-[6rem] sm:max-w-[10rem] truncate">Halo!</span>
             <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
           </button>
@@ -108,60 +109,69 @@
           alt="" class="absolute inset-0 -z-20 w-full h-full object-cover" />
         <div class="absolute inset-0 -z-10 bg-slate-900/60"></div>
 
-        <div class="max-w-6xl mx-auto px-4 pt-24 pb-40 md:pt-32 md:pb-48 text-center">
-          <div class="float-slow inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-500/90 shadow-lg shadow-sky-500/30 mb-6">
+        <div class="max-w-6xl mx-auto px-5 pt-14 pb-28 sm:pt-24 sm:pb-40 md:pt-32 md:pb-48 text-center">
+          <div class="float-slow inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sky-500/90 shadow-lg shadow-sky-500/30 mb-5 sm:mb-6">
             <i data-lucide="zap" class="w-9 h-9 text-white"></i>
           </div>
 
-          <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 class="text-[2rem] sm:text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight text-balance">
             Simulasi Interaktif Rangkaian AC
           </h1>
 
-          <p class="mt-5 text-lg text-slate-200 max-w-2xl mx-auto">
+          <p class="mt-4 sm:mt-5 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto">
             Pelajari perilaku komponen listrik dalam rangkaian AC secara visual.
           </p>
 
           <button id="start-btn" type="button"
-            class="mt-9 bg-sky-500 text-white rounded-full px-8 py-3 font-bold shadow-lg shadow-sky-500/30 hover:scale-105 transition-transform focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300/60">
+            class="mt-8 sm:mt-9 w-full max-w-xs sm:w-auto bg-sky-500 text-white rounded-full px-8 py-3.5 sm:py-3 font-bold shadow-lg shadow-sky-500/30 hover:scale-105 transition-transform focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300/60">
             Mulai Belajar
           </button>
         </div>
       </section>
 
-      <section id="menu-section" class="pb-20 scroll-mt-24">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto -mt-16 relative z-10 px-4">
+      <section id="menu-section" class="pb-10 sm:pb-20 scroll-mt-20 sm:scroll-mt-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6 max-w-6xl mx-auto -mt-16 relative z-10 px-4">
 
           <article data-target="theory-view" role="button" tabindex="0"
-            class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700 cursor-pointer group hover:-translate-y-2 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-            <div class="w-14 h-14 rounded-2xl bg-sky-100 dark:bg-sky-500/15 flex items-center justify-center mb-6">
+            class="flex items-center gap-4 md:block bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-lg border border-slate-200 dark:border-slate-700 cursor-pointer group md:hover:-translate-y-2 active:scale-[.98] md:active:scale-100 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            <div class="shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-sky-100 dark:bg-sky-500/15 flex items-center justify-center md:mb-6">
               <i data-lucide="book-open" class="w-7 h-7 text-sky-500 group-hover:scale-110 transition-transform"></i>
             </div>
-            <h2 class="text-xl font-extrabold mb-2">Modul Teori</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div class="min-w-0 flex-1">
+              <h2 class="text-lg md:text-xl font-extrabold md:mb-2">Modul Teori</h2>
+              <p class="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none">
               Pelajari konsep dasar AC, phasor, dan bilangan kompleks secara komprehensif.
             </p>
+            </div>
+            <i data-lucide="chevron-right" class="md:hidden shrink-0 w-5 h-5 text-slate-400"></i>
           </article>
 
           <article data-target="lab-view" role="button" tabindex="0"
-            class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700 cursor-pointer group hover:-translate-y-2 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-            <div class="w-14 h-14 rounded-2xl bg-sky-100 dark:bg-sky-500/15 flex items-center justify-center mb-6">
+            class="flex items-center gap-4 md:block bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-lg border border-slate-200 dark:border-slate-700 cursor-pointer group md:hover:-translate-y-2 active:scale-[.98] md:active:scale-100 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            <div class="shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-sky-100 dark:bg-sky-500/15 flex items-center justify-center md:mb-6">
               <i data-lucide="circuit-board" class="w-7 h-7 text-sky-500 group-hover:scale-110 transition-transform"></i>
             </div>
-            <h2 class="text-xl font-extrabold mb-2">Lab RLC</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div class="min-w-0 flex-1">
+              <h2 class="text-lg md:text-xl font-extrabold md:mb-2">Lab RLC</h2>
+              <p class="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none">
               Eksperimen virtual interaktif untuk mengamati perubahan impedansi, arus, dan fase saat nilai R, L, dan C diubah.
             </p>
+            </div>
+            <i data-lucide="chevron-right" class="md:hidden shrink-0 w-5 h-5 text-slate-400"></i>
           </article>
 
           <article data-target="quiz-view" role="button" tabindex="0"
-            class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700 cursor-pointer group hover:-translate-y-2 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-            <div class="w-14 h-14 rounded-2xl bg-sky-100 dark:bg-sky-500/15 flex items-center justify-center mb-6">
+            class="flex items-center gap-4 md:block bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-lg border border-slate-200 dark:border-slate-700 cursor-pointer group md:hover:-translate-y-2 active:scale-[.98] md:active:scale-100 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+            <div class="shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-sky-100 dark:bg-sky-500/15 flex items-center justify-center md:mb-6">
               <i data-lucide="trophy" class="w-7 h-7 text-sky-500 group-hover:scale-110 transition-transform"></i>
             </div>
-            <h2 class="text-xl font-extrabold mb-2">Kuis</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div class="min-w-0 flex-1">
+              <h2 class="text-lg md:text-xl font-extrabold md:mb-2">Kuis</h2>
+              <p class="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none">
               Uji pemahaman Anda dengan kuis interaktif bertingkat dan pembahasan.
             </p>
+            </div>
+            <i data-lucide="chevron-right" class="md:hidden shrink-0 w-5 h-5 text-slate-400"></i>
           </article>
 
         </div>
@@ -170,26 +180,26 @@
 
     <!-- ---------- THEORY VIEW ---------- -->
     <div id="theory-view" class="hidden">
-      <div class="max-w-6xl mx-auto px-4 py-8">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8">
 
-        <div class="mb-8">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-sky-500">Modul Teori</p>
-          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Dasar Rangkaian Arus Bolak-Balik</h1>
+        <div class="mb-5 sm:mb-8">
+          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-500">Modul Teori</p>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Dasar Rangkaian Arus Bolak-Balik</h1>
         </div>
 
         <div class="lg:grid lg:grid-cols-[16rem_1fr] gap-8 items-start">
 
           <!-- Sidebar Daftar Isi: sticky top-24 di desktop, accordion di HP -->
-          <aside class="mb-6 lg:mb-0 lg:sticky lg:top-24 lg:self-start">
+          <aside class="sticky top-14 sm:top-16 z-30 -mx-3 px-3 py-2 mb-4 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md lg:mx-0 lg:px-0 lg:py-0 lg:mb-0 lg:bg-transparent lg:dark:bg-transparent lg:backdrop-blur-none lg:top-24 lg:self-start lg:z-auto">
             <nav aria-label="Daftar isi"
               class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"
-                class="lg:hidden w-full flex items-center justify-between px-5 py-4 font-extrabold">
-                <span class="flex items-center gap-2"><i data-lucide="list" class="w-5 h-5 text-sky-500"></i> Daftar Isi</span>
+                class="lg:hidden w-full flex items-center justify-between gap-3 px-4 py-3 font-extrabold text-left">
+                <span class="flex items-center gap-2 min-w-0"><i data-lucide="list" class="w-5 h-5 shrink-0 text-sky-500"></i> <span id="toc-current" class="truncate">Daftar Isi</span></span>
                 <i id="toc-chevron" data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
               </button>
 
-              <div id="toc-list" class="hidden lg:block px-5 pb-5 lg:pt-5 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+              <div id="toc-list" class="hidden lg:block px-3 pb-3 lg:px-5 lg:pb-5 lg:pt-5 max-h-[60vh] overflow-y-auto overscroll-contain lg:max-h-[calc(100vh-8rem)]">
                 <p class="hidden lg:block font-extrabold mb-3">Daftar Isi</p>
                 <ul class="space-y-1 text-sm font-semibold">
                   <li><a href="#sec-1" class="toc-link">Bab 1. Kenapa Ada Listrik AC?</a></li>
@@ -210,7 +220,7 @@
           <div class="min-w-0 space-y-6">
 
             <!-- ================= BAB 1 ================= -->
-            <section id="sec-1" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-1" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 1: Kenapa Ada Listrik AC?</h2>
               <div class="kt">
                 <p>Bayangkan dua cara memindahkan air lewat pipa. Cara pertama: pompa yang selalu mendorong air ke <em>satu arah</em>. Itulah <strong>DC</strong> (<em>Direct Current</em>, arus searah), seperti listrik dari baterai HP. Cara kedua: pompa yang mendorong air maju, menariknya mundur, maju lagi, mundur lagi, puluhan kali setiap detik. Itulah <strong>AC</strong> (<em>Alternating Current</em>, arus bolak-balik), seperti listrik PLN di stopkontak rumah kita. Airnya (elektron) sebenarnya cuma bergetar di tempat, tapi energinya tetap sampai ke lampu.</p>
@@ -330,7 +340,7 @@
             </section>
 
             <!-- ================= BAB 2 ================= -->
-            <section id="sec-2" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-2" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 2: Anatomi Gelombang Sinusoidal</h2>
               <div class="kt">
                 <p>Dari Bab 1 kita tahu generator menghasilkan tegangan yang naik-turun mengikuti fungsi sinus. Secara matematis:</p>
@@ -486,7 +496,7 @@
             </section>
 
             <!-- ================= BAB 3 ================= -->
-            <section id="sec-3" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-3" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 3: Misteri Angka 220V (Nilai RMS &amp; Rata-rata)</h2>
               <div class="kt">
                 <h3>Kenapa rata-rata satu periode sama dengan nol?</h3>
@@ -543,7 +553,7 @@
             </section>
 
             <!-- ================= BAB 4 ================= -->
-            <section id="sec-4" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-4" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 4: Trik Analisis AC (Phasor &amp; Bilangan Kompleks)</h2>
               <div class="kt">
                 <h3>Kenapa kita butuh Phasor?</h3>
@@ -594,7 +604,7 @@
             </section>
 
             <!-- ================= BAB 5 ================= -->
-            <section id="sec-5" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-5" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 5: Karakter 3 Komponen (R, L, C)</h2>
               <div class="kt">
                 <p>Di rangkaian DC, hanya resistor yang "berkarakter". Di rangkaian AC, ada tiga tokoh dengan kepribadian berbeda. Perbedaan utamanya terlihat pada hubungan <strong>fase</strong> antara tegangan \(v\) dan arus \(i\), serta bagaimana mereka bereaksi terhadap frekuensi. Kita pakai satu istilah baru: <strong>reaktansi</strong> \(X\), yaitu "perlawanan" yang muncul dari induktor dan kapasitor (satuan ohm, sama seperti hambatan).</p>
@@ -667,7 +677,7 @@
             </section>
 
             <!-- ================= BAB 6 ================= -->
-            <section id="sec-6" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-6" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 6: Menggabungkan Hambatan (Impedansi &amp; Admittansi)</h2>
               <div class="kt">
                 <p>Sekarang tiga tokoh tadi kita kumpulkan dalam satu rangkaian. Seperti pada DC, ada dua cara menyambungnya: <strong>seri</strong> dan <strong>paralel</strong>. Dan seperti pada DC, ada alat hitung yang cocok untuk masing-masing.</p>
@@ -739,7 +749,7 @@
             </section>
 
             <!-- ================= BAB 7 ================= -->
-            <section id="sec-7" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-7" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 7: Fenomena Resonansi &amp; Daya Listrik</h2>
               <div class="kt">
                 <h3>Resonansi: saat L dan C saling menetralkan</h3>
@@ -812,7 +822,7 @@
             </section>
 
             <!-- ================= BAB 8 ================= -->
-            <section id="sec-8" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-8" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 8: Aplikasi Nyata (Filter RLC)</h2>
               <div class="kt">
                 <p>Ingat dua sifat penting dari Bab 5: reaktansi induktor naik bersama frekuensi, sedangkan reaktansi kapasitor turun bersama frekuensi. Dua sifat berlawanan ini bisa dipakai untuk <strong>memilih frekuensi</strong>: membiarkan sebagian lewat dan menahan sebagian lainnya. Rangkaian seperti itu disebut <strong>filter</strong>.</p>
@@ -871,7 +881,7 @@
             </section>
 
             <!-- ================= BAB 9 ================= -->
-            <section id="sec-9" class="scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-6 md:p-8">
+            <section id="sec-9" class="scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6 md:p-8">
               <h2 class="text-2xl font-extrabold">Bab 9: Glosarium</h2>
               <div class="kt">
                 <p>Lupa arti sebuah istilah? Ketik di kotak pencarian, tabel akan menyaring otomatis.</p>
@@ -931,61 +941,76 @@
     <!-- ---------- PLACEHOLDER VIEWS ---------- -->
         <!-- ---------- LAB RLC VIEW ---------- -->
     <div id="lab-view" class="hidden">
-      <div class="max-w-6xl mx-auto px-4 py-8">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8">
         
         <!-- Header Lab -->
-        <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="mb-4 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p class="text-sm font-extrabold uppercase tracking-widest text-sky-500">Laboratorium Virtual</p>
-            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Eksperimen Rangkaian RLC</h1>
-            <p class="text-slate-600 dark:text-slate-400 mt-2">Ubah nilai komponen dan jenis rangkaian untuk mengamati perubahan Impedansi, Arus, dan Fase.</p>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-500">Laboratorium Virtual</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Eksperimen Rangkaian RLC</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">Ubah nilai komponen dan jenis rangkaian untuk mengamati perubahan Impedansi, Arus, dan Fase.</p>
           </div>
           
                     <!-- Toggle Seri / Paralel dan Ideal / Real -->
-          <div class="flex flex-wrap gap-3 self-start md:self-auto">
-            <div class="inline-flex bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700 shadow-inner">
+          <div class="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-wrap sm:gap-3 sm:w-auto self-start md:self-auto">
+            <div class="seg flex sm:inline-flex bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700 shadow-inner">
               <button id="btn-seri" class="px-6 py-2 rounded-lg font-bold text-sm bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm transition-all">Seri</button>
               <button id="btn-paralel" class="px-6 py-2 rounded-lg font-bold text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">Paralel</button>
             </div>
-            <div class="inline-flex bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700 shadow-inner">
+            <div class="seg flex sm:inline-flex bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700 shadow-inner">
               <button id="btn-ideal" class="px-6 py-2 rounded-lg font-bold text-sm bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm transition-all">Ideal</button>
               <button id="btn-real" class="px-6 py-2 rounded-lg font-bold text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">Real</button>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-6">
+        <!-- Ringkasan hasil (HP): tetap terlihat saat menggeser slider -->
+        <div id="lab-summary" class="lg:hidden sticky top-14 sm:top-16 z-30 -mx-3 sm:-mx-4 px-3 sm:px-4 py-2 mb-4 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-700/60">
+          <div class="flex items-center gap-2">
+            <div class="grid grid-cols-3 flex-1 min-w-0 gap-1.5 text-center">
+              <div class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-1"><div class="text-[10px] font-bold text-slate-400 leading-none">Z</div><div data-mirror="outZ" class="text-xs font-extrabold font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">-</div></div>
+              <div class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-1"><div class="text-[10px] font-bold text-slate-400 leading-none">I</div><div data-mirror="outI" class="text-xs font-extrabold font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">-</div></div>
+              <div class="rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-1"><div class="text-[10px] font-bold text-slate-400 leading-none">φ</div><div data-mirror="outPhi" class="text-xs font-extrabold font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">-</div></div>
+            </div>
+            <button type="button" data-jump="lab-chart-card" aria-label="Lihat grafik"
+              class="shrink-0 w-10 h-10 rounded-lg bg-sky-500 text-white flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-grid grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-4 sm:gap-6">
           
           <!-- ================= KOLOM KIRI: Kontrol & Data ================= -->
-          <div class="space-y-5 min-w-0">
+          <div class="lab-col space-y-5 min-w-0">
             
                         <!-- 1. Skema Rangkaian (SVG Dinamis) -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="lab-o-1 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
               <div class="absolute top-3 left-4 text-xs font-bold text-slate-400">SKEMA RANGKAIAN</div>
               <svg id="circuit-svg" viewBox="0 0 300 120" class="w-full max-w-[280px] h-auto text-slate-600 dark:text-slate-300 mt-4" role="img" aria-label="Skema Rangkaian"></svg>
             </div>
 
             <!-- 1b. Diagram Fasor -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="lab-o-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
               <div class="absolute top-3 left-4 text-xs font-bold text-slate-400">DIAGRAM FASOR</div>
                             <svg id="phasor-svg" viewBox="0 0 320 240" class="w-full max-w-[340px] h-auto text-slate-600 dark:text-slate-300 mt-4" role="img" aria-label="Diagram fasor tegangan dan arus"></svg>
               <div id="phasor-legend" class="w-full mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs font-bold"></div>
             </div>
 
             <!-- 2. Kontrol Slider -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-5">
+            <div class="lab-o-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-6 sm:space-y-5">
               <!-- Resistansi -->
               <div>
                 <div class="flex justify-between items-center mb-2">
                   <label class="text-sm font-bold">Resistansi (R)</label>
                   <div class="flex items-center gap-1">
-                    <input type="number" id="numR" min="1" max="2000" value="50" step="any" class="w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-2 py-0.5 outline-none focus:border-sky-500">
+                    <input type="number" id="numR" min="1" max="2000" value="50" step="any" inputmode="decimal" class="w-20 sm:w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md sm:rounded px-2 py-1.5 sm:py-0.5 outline-none focus:border-sky-500">
                     <span class="text-xs font-bold text-slate-500">Ω</span>
                   </div>
                 </div>
                 <input type="range" id="sliderR" min="1" max="2000" value="50" step="any" class="w-full accent-sky-500 cursor-pointer">
                 <!-- Component Picker R -->
-                <div class="flex gap-2 mt-3 overflow-x-auto pb-1" id="pick-R">
+                <div class="picker flex gap-2 mt-3 overflow-x-auto pb-1 -mx-1 px-1" id="pick-R">
                   <button data-val="10" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="mb-1"><path d="M 0 10 L 5 10 L 8 2 L 14 18 L 20 2 L 26 18 L 32 2 L 35 10 L 40 10"/></svg><span class="text-[10px] font-bold">10 Ω</span></button>
                   <button data-val="47" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="mb-1"><path d="M 0 10 L 5 10 L 8 2 L 14 18 L 20 2 L 26 18 L 32 2 L 35 10 L 40 10"/></svg><span class="text-[10px] font-bold">47 Ω</span></button>
                   <button data-val="100" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="mb-1"><path d="M 0 10 L 5 10 L 8 2 L 14 18 L 20 2 L 26 18 L 32 2 L 35 10 L 40 10"/></svg><span class="text-[10px] font-bold">100 Ω</span></button>
@@ -1001,13 +1026,13 @@
                 <div class="flex justify-between items-center mb-2">
                   <label class="text-sm font-bold">Induktansi (L)</label>
                   <div class="flex items-center gap-1">
-                    <input type="number" id="numL" min="10" max="1000" value="100" step="any" class="w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-2 py-0.5 outline-none focus:border-sky-500">
+                    <input type="number" id="numL" min="10" max="1000" value="100" step="any" inputmode="decimal" class="w-20 sm:w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md sm:rounded px-2 py-1.5 sm:py-0.5 outline-none focus:border-sky-500">
                     <span class="text-xs font-bold text-slate-500">mH</span>
                   </div>
                 </div>
                 <input type="range" id="sliderL" min="10" max="1000" value="100" step="any" class="w-full accent-sky-500 cursor-pointer">
                 <!-- Component Picker L -->
-                <div class="flex gap-2 mt-3 overflow-x-auto pb-1" id="pick-L">
+                <div class="picker flex gap-2 mt-3 overflow-x-auto pb-1 -mx-1 px-1" id="pick-L">
                   <button data-val="10" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="mb-1"><path d="M 0 10 Q 5 0 10 10 Q 15 0 20 10 Q 25 0 30 10 Q 35 0 40 10"/></svg><span class="text-[10px] font-bold">10 mH</span></button>
                   <button data-val="47" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="mb-1"><path d="M 0 10 Q 5 0 10 10 Q 15 0 20 10 Q 25 0 30 10 Q 35 0 40 10"/></svg><span class="text-[10px] font-bold">47 mH</span></button>
                   <button data-val="100" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="mb-1"><path d="M 0 10 Q 5 0 10 10 Q 15 0 20 10 Q 25 0 30 10 Q 35 0 40 10"/></svg><span class="text-[10px] font-bold">100 mH</span></button>
@@ -1021,13 +1046,13 @@
                 <div class="flex justify-between items-center mb-2">
                   <label class="text-sm font-bold">Kapasitansi (C)</label>
                   <div class="flex items-center gap-1">
-                    <input type="number" id="numC" min="1" max="100" value="10" step="any" class="w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-2 py-0.5 outline-none focus:border-sky-500">
+                    <input type="number" id="numC" min="1" max="100" value="10" step="any" inputmode="decimal" class="w-20 sm:w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md sm:rounded px-2 py-1.5 sm:py-0.5 outline-none focus:border-sky-500">
                     <span class="text-xs font-bold text-slate-500">µF</span>
                   </div>
                 </div>
                 <input type="range" id="sliderC" min="1" max="100" value="10" step="any" class="w-full accent-sky-500 cursor-pointer">
                 <!-- Component Picker C -->
-                <div class="flex gap-2 mt-3 overflow-x-auto pb-1" id="pick-C">
+                <div class="picker flex gap-2 mt-3 overflow-x-auto pb-1 -mx-1 px-1" id="pick-C">
                   <button data-val="10" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" class="mb-1"><line x1="15" y1="2" x2="15" y2="18"/><line x1="25" y1="2" x2="25" y2="18"/><line x1="0" y1="10" x2="15" y2="10"/><line x1="25" y1="10" x2="40" y2="10"/></svg><span class="text-[10px] font-bold">10 µF</span></button>
                   <button data-val="22" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" class="mb-1"><line x1="15" y1="2" x2="15" y2="18"/><line x1="25" y1="2" x2="25" y2="18"/><line x1="0" y1="10" x2="15" y2="10"/><line x1="25" y1="10" x2="40" y2="10"/></svg><span class="text-[10px] font-bold">22 µF</span></button>
                   <button data-val="47" class="flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-900 transition-colors"><svg width="30" height="15" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" class="mb-1"><line x1="15" y1="2" x2="15" y2="18"/><line x1="25" y1="2" x2="25" y2="18"/><line x1="0" y1="10" x2="15" y2="10"/><line x1="25" y1="10" x2="40" y2="10"/></svg><span class="text-[10px] font-bold">47 µF</span></button>
@@ -1040,12 +1065,12 @@
                 <div class="flex justify-between items-center mb-2">
                   <label class="text-sm font-bold">Frekuensi (f)</label>
                   <div class="flex items-center gap-1">
-                    <input type="number" id="numF" min="10" max="500" value="50" step="any" class="w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-2 py-0.5 outline-none focus:border-sky-500">
+                    <input type="number" id="numF" min="10" max="500" value="50" step="any" inputmode="decimal" class="w-20 sm:w-16 text-right text-sm font-mono bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md sm:rounded px-2 py-1.5 sm:py-0.5 outline-none focus:border-sky-500">
                     <span class="text-xs font-bold text-slate-500">Hz</span>
                   </div>
                 </div>
                 <input type="range" id="sliderF" min="10" max="500" value="50" step="any" class="w-full accent-sky-500 cursor-pointer">
-                <button id="btn-resonansi" class="mt-2 w-full flex items-center justify-center gap-2 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-500/30 rounded-lg py-2 text-sm font-bold transition-colors">
+                <button id="btn-resonansi" class="mt-3 sm:mt-2 w-full flex items-center justify-center gap-2 py-2.5 sm:py-2 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-500/30 rounded-lg text-sm font-bold transition-colors">
                   <i data-lucide="target" class="w-4 h-4"></i> Set ke Resonansi
                 </button>
               </div>
@@ -1053,7 +1078,7 @@
             </div>
 
             <!-- 3. Panel Hasil -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm text-sm">
+            <div class="lab-o-3 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm text-sm">
               <h3 class="font-extrabold mb-3 flex items-center gap-2"><i data-lucide="calculator" class="w-4 h-4 text-sky-500"></i> Hasil Perhitungan</h3>
               <div class="grid grid-cols-2 gap-y-3 gap-x-4">
                 <div class="flex flex-col"><span class="text-slate-500 text-xs">Reaktansi Induktif (\(X_L\))</span> <strong id="outXL" class="text-sky-500 font-mono text-base">-</strong></div>
@@ -1075,46 +1100,46 @@
           </div>
 
           <!-- ================= KOLOM KANAN: Grafik & Data Logger ================= -->
-          <div class="space-y-5 flex flex-col min-w-0">
+          <div class="lab-col space-y-5 flex flex-col min-w-0">
             
                         <!-- Grafik Area -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm flex flex-col h-[380px]">
+            <div id="lab-chart-card" class="lab-o-4 scroll-mt-32 lg:scroll-mt-24 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm flex flex-col lg:h-[380px]">
               <!-- Tab Grafik -->
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
                 <h3 class="font-extrabold flex items-center gap-2">
                   <i data-lucide="activity" class="w-5 h-5 text-sky-500"></i> Visualisasi
                 </h3>
-                <div class="inline-flex bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div class="seg flex w-full sm:w-auto sm:inline-flex bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
                   <button id="tab-time" class="px-3 py-1 rounded-md text-xs font-bold bg-white dark:bg-slate-700 shadow-sm text-sky-600 dark:text-sky-400 transition-all">Osiloskop (Waktu)</button>
                   <button id="tab-freq" class="px-3 py-1 rounded-md text-xs font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-all">Kurva Resonansi</button>
                 </div>
               </div>
               
-              <div class="relative flex-1 min-h-[250px]">
+              <div class="relative h-72 sm:h-80 lg:h-auto lg:flex-1 min-h-[250px]">
                 <canvas id="rlcChart"></canvas>
               </div>
-              <p id="chart-caption" class="text-xs text-center text-slate-500 dark:text-slate-400 mt-4">
+              <p id="chart-caption" class="text-xs text-center text-slate-500 dark:text-slate-400 mt-3 sm:mt-4">
                 Garis Biru = Tegangan (V) | Garis Merah = Arus (I)
               </p>
             </div>
 
             <!-- Data Logger -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
-              <div class="flex items-center justify-between mb-3">
+            <div class="lab-o-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <h3 class="font-extrabold flex items-center gap-2"><i data-lucide="table" class="w-4 h-4 text-sky-500"></i> Tabel Praktikum</h3>
-                                <div class="flex gap-2">
-                  <button id="btn-record" class="flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shadow-sm">
+                                <div class="grid grid-cols-3 gap-2 w-full sm:flex sm:w-auto">
+                  <button id="btn-record" class="flex items-center justify-center gap-1.5 py-2.5 sm:py-1.5 bg-sky-500 hover:bg-sky-600 text-white px-3 rounded-lg text-xs font-bold transition-colors shadow-sm">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> Catat Data
                   </button>
-                  <button id="btn-export" class="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shadow-sm">
+                  <button id="btn-export" class="flex items-center justify-center gap-1.5 py-2.5 sm:py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white px-3 rounded-lg text-xs font-bold transition-colors shadow-sm">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor
                   </button>
-                  <button id="btn-clear" class="flex items-center gap-1.5 bg-slate-100 hover:bg-rose-100 dark:bg-slate-700 dark:hover:bg-rose-500/20 text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">
+                  <button id="btn-clear" class="flex items-center justify-center gap-1.5 py-2.5 sm:py-1.5 bg-slate-100 hover:bg-rose-100 dark:bg-slate-700 dark:hover:bg-rose-500/20 text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 px-3 rounded-lg text-xs font-bold transition-colors">
                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
                   </button>
                 </div>
               </div>
-              <div class="overflow-x-auto max-h-[200px] overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700">
+              <div class="overflow-x-auto max-h-[320px] lg:max-h-[200px] overflow-y-auto overscroll-contain rounded-lg border border-slate-200 dark:border-slate-700">
                 <table class="w-full text-xs text-left">
                   <thead class="bg-slate-50 dark:bg-slate-900 sticky top-0 relative z-30">
                     <tr class="text-slate-500 dark:text-slate-400">
@@ -1142,10 +1167,10 @@
     </div>
 
         <div id="quiz-view" class="hidden">
-      <div class="max-w-3xl mx-auto px-4 py-8">
-        <div class="mb-8">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-sky-500">Kuis</p>
-          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Uji Pemahamanmu</h1>
+      <div class="max-w-3xl mx-auto px-3 sm:px-4 py-5 sm:py-8">
+        <div class="mb-5 sm:mb-8">
+          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-500">Kuis</p>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">Uji Pemahamanmu</h1>
         </div>
         <div id="quiz-root"></div>
       </div>
@@ -1154,16 +1179,28 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 px-4 text-center">
+  <footer class="border-t border-slate-200 dark:border-slate-800 pt-6 pb-24 md:pb-6 px-4 text-center">
     <p class="text-sm text-slate-400 dark:text-slate-500">
       © 2026 Virtual Lab Elektronika. Referensi: Sadiku &amp; Boylestad.
     </p>
   </footer>
 
+  <!-- ============ NAVIGASI BAWAH (HP) ============ -->
+  <nav id="bottom-nav" aria-label="Navigasi utama"
+    class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-700/60">
+    <div class="grid grid-cols-4 max-w-md mx-auto">
+      <button type="button" data-nav="home-view" class="bnav-btn"><i data-lucide="house" class="w-5 h-5"></i><span>Beranda</span></button>
+      <button type="button" data-nav="theory-view" class="bnav-btn"><i data-lucide="book-open" class="w-5 h-5"></i><span>Teori</span></button>
+      <button type="button" data-nav="lab-view" class="bnav-btn"><i data-lucide="circuit-board" class="w-5 h-5"></i><span>Lab</span></button>
+      <button type="button" data-nav="quiz-view" class="bnav-btn"><i data-lucide="trophy" class="w-5 h-5"></i><span>Kuis</span></button>
+    </div>
+  </nav>
+
   <!-- ============ MODAL LOGIN ============ -->
-  <div id="login-modal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4"
+  <div id="login-modal" class="hidden fixed inset-0 z-[60] items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-sm p-0 sm:p-4"
     role="dialog" aria-modal="true" aria-labelledby="login-title">
-    <div class="modal-pop relative w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-8">
+    <div class="modal-pop sheet relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
+      <div class="sm:hidden mx-auto -mt-2 mb-4 h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-600" aria-hidden="true"></div>
       <button id="login-close" type="button" aria-label="Tutup"
         class="absolute top-4 right-4 p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -1205,5 +1242,6 @@
 <script src="js/lab-mode.js"></script>
 <script src="js/circuit.js"></script>
 <script src="js/lab.js"></script>
+<script src="js/mobile.js"></script>
 </body>
 </html>

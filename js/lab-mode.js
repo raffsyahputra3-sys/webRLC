@@ -858,7 +858,7 @@ const LabMode = (function () {
         '<button type="button" data-scope="' + v[0] + '" class="' + BTN_OFF + '">' + v[1] + '</button>').join('');
     holder.parentNode.insertBefore(bar, holder);
     const card = cv.closest('.rounded-2xl');
-    if (card && card.classList.contains('h-[380px]')) { card.classList.remove('h-[380px]'); card.classList.add('h-[440px]'); }
+    if (card && card.classList.contains('lg:h-[380px]')) { card.classList.remove('lg:h-[380px]'); card.classList.add('lg:h-[440px]'); }
     bar.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-scope]');
       if (!b) return;

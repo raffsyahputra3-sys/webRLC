@@ -79,3 +79,75 @@
       .confetti { display: none; }
       .ring-draw { transition: none; }
     }
+
+/* =========================================================
+   Mobile UI/UX
+   ========================================================= */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], a, input[type="range"] { touch-action: manipulation; }
+.text-balance { text-wrap: balance; }
+
+/* Segmented toggles (Seri/Paralel, Ideal/Real, tab grafik).
+   JS overwrites the buttons' className, so sizing lives on the parent. */
+.seg > button { flex: 1 1 0; white-space: nowrap; }
+@media (max-width: 639px) {
+  .seg > button { padding-left: .5rem; padding-right: .5rem; min-height: 2.5rem; }
+}
+
+/* iOS zooms into inputs under 16px: avoid it on phones */
+@media (max-width: 639px) {
+  input[type="text"], input[type="email"], input[type="number"], select, textarea { font-size: 16px !important; }
+}
+
+/* Bigger slider thumb on touch screens */
+@media (pointer: coarse) {
+  input[type="range"] { height: 2rem; }
+  input[type="range"]::-webkit-slider-thumb { width: 1.5rem; height: 1.5rem; }
+  input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; }
+}
+
+/* Component pickers: swipeable row without a visible scrollbar */
+.picker { scroll-snap-type: x proximity; scrollbar-width: none; }
+.picker::-webkit-scrollbar { display: none; }
+.picker > button { scroll-snap-align: start; min-width: 3.5rem; }
+
+/* Lab: on phones flatten both columns into one list and order the cards
+   for the flow: circuit -> controls -> results -> chart -> phasor -> table -> ralat */
+@media (max-width: 1023px) {
+  .lab-grid > .lab-col { display: contents; }
+  .lab-grid > .lab-col > * { order: 20; margin-top: 0 !important; margin-bottom: 0 !important; }
+  .lab-grid .lab-o-1 { order: 1; } .lab-grid .lab-o-2 { order: 2; } .lab-grid .lab-o-3 { order: 3; }
+  .lab-grid .lab-o-4 { order: 4; } .lab-grid .lab-o-5 { order: 5; } .lab-grid .lab-o-6 { order: 6; }
+  #real-panel:empty { display: none; }
+}
+
+/* Bottom navigation (phones) */
+#bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+.bnav-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+  min-height: 3.5rem; font-size: .7rem; font-weight: 800; color: #64748b;
+  transition: color .2s;
+}
+.dark .bnav-btn { color: #94a3b8; }
+.bnav-btn[aria-current="page"] { color: #0284c7; }
+.dark .bnav-btn[aria-current="page"] { color: #38bdf8; }
+.bnav-btn:focus-visible { outline: 2px solid #0ea5e9; outline-offset: -4px; border-radius: .75rem; }
+
+/* Login modal as a bottom sheet on phones */
+@media (max-width: 639px) {
+  .sheet { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); animation: sheetUp .3s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+}
+
+/* Long KaTeX / tables in the theory never push the page wider than the screen */
+@media (max-width: 639px) {
+  .kt table { display: block; overflow-x: auto; font-size: .85rem; }
+  .kt th, .kt td { padding: .45rem .55rem; }
+  .callout, .analogi { padding: .75rem .9rem; }
+  .fact { padding: .85rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+}

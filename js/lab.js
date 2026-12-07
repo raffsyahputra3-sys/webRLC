@@ -314,13 +314,14 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
       // --- 4. Logika Chart.js (Time & Frequency Domain) ---
       function initChart() {
         const ctx = el.canvas.getContext('2d');
+        const narrow = window.matchMedia('(max-width: 639px)').matches;
         chartInstance = new Chart(ctx, {
           type: 'line',
           data: { labels: [], datasets: [] },
           options: {
             responsive: true, maintainAspectRatio: false, animation: { duration: 0 },
             interaction: { intersect: false, mode: 'index' },
-            plugins: { legend: { display: true, position: 'top' } }
+            plugins: { legend: { display: true, position: 'top', labels: narrow ? { boxWidth: 12, boxHeight: 8, padding: 8, font: { size: 10 } } : {} } }
           }
         });
         updateChartTheme();
@@ -646,7 +647,7 @@ const longLC = segs[1].len >= segs[2].len ? 1 : 2;
           t = document.createElement('div');
           t.id = 'lab-toast';
           t.setAttribute('role', 'status');
-          t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] items-center gap-4 rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-5 py-3 text-sm font-bold shadow-xl';
+          t.className = 'fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] items-center gap-4 w-max max-w-[calc(100vw-1.5rem)] rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-5 py-3 text-sm font-bold shadow-xl';
           document.body.appendChild(t);
         }
         t.textContent = '';

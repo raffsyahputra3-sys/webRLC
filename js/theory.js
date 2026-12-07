@@ -10,6 +10,16 @@
       tocChevron.classList.toggle('rotate-180', !hidden);
     });
 
+    const tocCurrent = document.getElementById('toc-current');
+    if (tocCurrent && 'IntersectionObserver' in window) {
+      const titles = {};
+      document.querySelectorAll('#toc-list a[href^="#sec-"]').forEach((a) => { titles[a.getAttribute('href').slice(1)] = a.textContent.trim(); });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting && titles[en.target.id]) tocCurrent.textContent = titles[en.target.id]; });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      Object.keys(titles).forEach((id) => { const sec = document.getElementById(id); if (sec) io.observe(sec); });
+    }
+
     document.querySelectorAll('#toc-list a[href^="#"]').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
